@@ -1,0 +1,367 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* --- STRICT MATHEMATICAL DESIGN SYSTEM --- */
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Strict SaaS Monochrome Color System */
+  --bg-primary: #050505;          /* Deep pitch black */
+  --bg-secondary: #0A0A0A;        /* Dark gray surface */
+  --bg-card: #111111;             /* Charcoal card containers */
+  --bg-elevated: #171717;         /* Elevated surfaces (active elements) */
+  --border-color: #242424;        /* Thin borders */
+  --border-hover: #444444;        /* Focused border states */
+  
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A1AA;      /* Muted gray text */
+  --text-muted: #52525B;          /* Darker muted text */
+  
+  /* Status Indicators (Monochrome Clean Style) */
+  --status-positive: #FFFFFF;
+  --status-neutral: #A1A1AA;
+  --status-negative: #52525B;
+
+  --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+/* Force dark theme globally and prevent horizontal scroll */
+html, body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden; /* Prevent horizontal scrolling entirely */
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- GRID BACKGROUND PATTERN (Stripe/Linear Inspired) --- */
+body {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 0);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- REUSABLE CONTAINER SYSTEM --- */
+.max-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* --- MATHEMATICAL SECTION STRUCTURES --- */
+.section-pad {
+  padding-top: 120px;
+  padding-bottom: 120px;
+  box-sizing: border-box;
+}
+
+/* --- STABLE GRID SYSTEM --- */
+.grid-layout-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.grid-layout-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+/* --- TYPOGRAPHY SCALE HIERARCHY --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+.text-hero {
+  font-size: clamp(54px, 8.5vw, 92px);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: #FFFFFF;
+}
+
+.text-section {
+  font-size: clamp(32px, 4.5vw, 44px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+.text-card {
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.text-body {
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.text-caption {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* --- BORDER-CENTRIC CARD CONTAINERS (No Shadows!) --- */
+.glass-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: none !important;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Minimal hover transitions */
+.glass-card-hover {
+  transition: transform var(--transition-normal), border-color var(--transition-normal), background-color var(--transition-normal);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px); /* Strict standard shift */
+  border-color: var(--border-hover);
+  background-color: var(--bg-elevated);
+}
+
+/* --- PREMIUM BUTTON DESIGN SYSTEM --- */
+.btn-glass-primary {
+  background-color: #FFFFFF;
+  color: #000000 !important;
+  border: 1px solid #FFFFFF;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-glass-primary:hover {
+  background-color: #E4E4E7;
+  border-color: #E4E4E7;
+  transform: translateY(-1px);
+}
+
+.btn-glass {
+  background-color: transparent;
+  color: #FFFFFF !important;
+  border: 1px solid var(--border-color);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-glass:hover {
+  border-color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.03);
+  transform: translateY(-1px);
+}
+
+.btn-glass-primary:disabled, .btn-glass:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* --- PREMIUM DARK FORM CONTROLS --- */
+.form-group {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Strict 8px grid label gap */
+}
+
+.form-label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.input-glass {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  height: 52px; /* Generous SaaS height */
+  padding: 0 16px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+textarea.input-glass {
+  height: auto;
+  padding: 16px;
+}
+
+.input-glass:focus {
+  border-color: #FFFFFF;
+  background-color: var(--bg-card);
+}
+
+.form-error {
+  color: #EF4444;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+/* --- ADMIN CORE DETAILS --- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.kpi-card {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+}
+
+.kpi-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 20px;
+}
+
+/* --- COMPASS DENSE TABLES --- */
+.dense-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-secondary);
+}
+
+.dense-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13.5px;
+}
+
+.dense-table th {
+  padding: 12px 16px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: #050505;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dense-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+/* --- MOBILE RESPONSIVE MEDIA BREAKPOINTS --- */
+@media (max-width: 1024px) {
+  .max-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .grid-layout-3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .max-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .section-pad {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  .grid-layout-3, .grid-layout-2 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* Disable glow orbs completely */
+.glow-orb {
+  display: none !important;
+}

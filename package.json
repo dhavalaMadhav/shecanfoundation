@@ -1,0 +1,14 @@
+{
+  "name": "shecanfoundation-root",
+  "version": "1.0.0",
+  "description": "Root workspace for She Can Foundation Internship Task platform",
+  "scripts": {
+    "bootstrap": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev": "npx concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
